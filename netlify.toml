@@ -1,0 +1,6 @@
+[build]
+  command = "npm run build"
+
+# Netlify instala automáticamente el runtime de Next.js con este plugin oficial.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   BASE
+   ============================================================ */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px; /* compensa el header sticky al navegar con anclas */
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #000;
+  color: #fff;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Profundidad: brillos dorados sutiles de fondo (no interfieren con el contenido) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 60rem at 85% -10%, rgba(245, 158, 11, 0.10), transparent 60%),
+    radial-gradient(50rem 50rem at -10% 20%, rgba(234, 179, 8, 0.06), transparent 55%),
+    radial-gradient(40rem 40rem at 50% 110%, rgba(245, 158, 11, 0.07), transparent 60%);
+}
+
+/* El contenido va por encima del fondo decorativo */
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Selección de texto en dorado de marca */
+::selection {
+  background: rgba(245, 158, 11, 0.85);
+  color: #000;
+}
+
+/* Scrollbar a juego con la marca */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #f59e0b #0a0a0a;
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#f59e0b, #b45309);
+  border-radius: 999px;
+  border: 2px solid #0a0a0a;
+}
+::-webkit-scrollbar-thumb:hover { background: #fbbf24; }
+
+/* ============================================================
+   UTILIDADES DE MARCA
+   ============================================================ */
+
+/* Texto con gradiente dorado reutilizable */
+.text-gold {
+  background-image: linear-gradient(to right, #fbbf24, #eab308, #d97706);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subrayado decorativo dorado bajo los títulos de sección */
+.heading-accent {
+  position: relative;
+  display: inline-block;
+}
+.heading-accent::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.65rem;
+  transform: translateX(-50%);
+  width: 4.5rem;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #fbbf24, #d97706);
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.7);
+}
+
+/* Borde dorado animado al hacer hover en tarjetas premium */
+.card-pro {
+  background: linear-gradient(180deg, rgba(23,23,23,0.9), rgba(10,10,10,0.9));
+  border: 1px solid rgba(255,255,255,0.07);
+  transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+}
+.card-pro:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 158, 11, 0.55);
+  box-shadow: 0 18px 40px -12px rgba(0,0,0,0.8), 0 0 0 1px rgba(245,158,11,0.15);
+}
+
+/* ============================================================
+   ANIMACIONES
+   ============================================================ */
+@keyframes marquee {
+  0% { transform: translateX(0%) }
+  100% { transform: translateX(-50%) }
+}
+.animate-marquee { animation: marquee 30s linear infinite; }
+
+@keyframes fadeIn {
+  from { opacity: 0 }
+  to   { opacity: 1 }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fadeUp .7s cubic-bezier(.16,1,.3,1) both; }
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+.animate-float { animation: floatY 3s ease-in-out infinite; }
+
+/* Respeta a quienes prefieren menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-pulse,
+  .animate-bounce,
+  .animate-fade-up,
+  .animate-float {
+    animation: none !important;
+  }
+  html { scroll-behavior: auto; }
+}
